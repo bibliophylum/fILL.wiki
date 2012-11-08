@@ -7,3 +7,5 @@ This is a separate idea than "request groups", which are a means of requesting m
 
 So:  request_group contains one-or-more request_chains (one chain per copy asked for),
      request_chain contains one-or-more request (one request for each lender (source) tried)
+
+The updates/09-chain-gang.sql will convert an existing fILL db to the new structure.  As it splits Requests into Chains/Requests, it will (of course) have to create new requests (even for closed requests in history); these will end up with negative numbers for their IDs, so as to not conflict with any existing IDs.
